@@ -1,0 +1,145 @@
+# 🪑 İza Mobilya - Web Sitesi Projesi
+
+## 📌 Proje Tanımı
+İza Mobilya, mütevazı ölçekli bir mobilya mağazasıdır. Bu proje, mağazanın ürünlerini sergileyebileceği ve kolayca yönetebileceği bir web sitesi ve yönetim paneli (admin panel) geliştirmeyi amaçlar.
+
+---
+
+## 📍 Konum Bilgisi
+- Koordinatlar: **38.400399, 27.121552**
+- Google Maps: https://www.google.com/maps?q=38.400399,27.121552
+
+---
+
+## 📞 İletişim
+- WhatsApp: **+90 535 589 74 73**
+- Tıkla & Mesaj Gönder: https://wa.me/905355897473
+
+---
+
+## 🎯 Amaçlar
+- Ürünleri modern ve sade bir arayüzle sergilemek
+- Kolay yönetilebilir bir admin panel oluşturmak
+- Mobil uyumlu (responsive) tasarım
+- Hızlı ve kullanıcı dostu deneyim
+
+---
+
+## 🛋️ Ürün Kategorileri
+- Kanepe
+- Oturma Odası Grupları
+- Yatak
+- Masa
+
+---
+
+## 🌐 Web Sitesi (Frontend)
+
+### Sayfalar
+- Ana Sayfa
+- Ürünler
+- Kampanyalar
+- Hakkımızda
+- İletişim
+
+### Ana Sayfa İçeriği
+- Öne çıkan ürünler
+- Kampanyalı ürünler
+- Kategori yönlendirmeleri
+- Basit slider (isteğe bağlı)
+
+### Ürün Kartı İçeriği
+Her ürün için:
+- Ürün adı
+- Ürün görseli
+- Fiyat
+- Kampanya etiketi (varsa)
+- Kısa açıklama (opsiyonel)
+
+---
+
+## ⚙️ Yönetim Paneli (Admin Panel)
+
+### Giriş Sistemi
+- Kullanıcı adı & şifre ile giriş
+
+### Ürün Yönetimi
+Admin aşağıdakileri yapabilmeli:
+- Yeni ürün ekleme
+- Ürün silme
+- Ürün güncelleme
+
+### Ürün Alanları
+- Ürün adı
+- Fiyat
+- Görsel yükleme
+- Kategori seçimi
+- Kampanya (aktif/pasif)
+- Açıklama (opsiyonel)
+
+---
+
+## 🏷️ Kampanya Sistemi
+- Ürünlere kampanya etiketi eklenebilir
+- Ana sayfada kampanyalı ürünler gösterilir
+
+---
+
+## 🛠️ Teknik Yapı (Öneri)
+
+### Frontend
+- HTML / CSS / JavaScript
+- React (opsiyonel ama önerilir)
+- Tailwind CSS (modern görünüm için)
+
+### Backend
+- Node.js (Express)
+- veya PHP (alternatif)
+
+### Veritabanı
+- MongoDB (önerilir)
+- veya MySQL
+
+---
+
+## 📱 Responsive Tasarım
+- Mobil, tablet ve masaüstü uyumlu olmalı
+
+---
+
+## 🔐 Güvenlik
+- Admin paneli korumalı olmalı
+- Şifreler hashlenmeli
+- Dosya upload güvenliği sağlanmalı
+
+---
+
+## 📦 Ek Özellikler (Opsiyonel)
+- WhatsApp ile iletişim butonu
+- Ürün detay sayfası
+- Favorilere ekleme
+- Basit arama sistemi
+
+---
+
+## 🎨 Tasarım Notları
+- Sade ve güven veren bir tasarım
+- Açık renkler (beyaz, krem, açık kahve)
+- Büyük ve net ürün görselleri
+
+---
+
+## 🚀 Yayına Alma
+- Hosting + domain bağlantısı
+- SSL sertifikası
+- SEO temel ayarları
+
+---
+
+## 📌 Proje İsmi
+**İza Mobilya**
+
+---
+
+## ✍️ Not
+Bu proje küçük ölçekli bir mağaza için tasarlanmıştır. Basit, hızlı ve yönetilebilir olması önceliklidir.

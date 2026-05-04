@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İza Mobilya iletişim bilgileri. WhatsApp, telefon ve Google Maps ile bize ulaşın.">
+  <title>İza Mobilya | İletişim</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .contact-hero {
+      margin-top: 80px;
+      padding: 5rem 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, #faf8f5 0%, #f5f0eb 100%);
+    }
+    .contact-hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-hero p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+    .contact-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      padding: 1.5rem;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+    .contact-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .contact-card .icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(188, 143, 143, 0.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-card .icon i {
+      font-size: 1.3rem;
+      color: var(--accent-color);
+    }
+    .contact-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+    .contact-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .contact-card a {
+      color: var(--accent-color);
+      font-weight: 500;
+    }
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+    .map-container {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 100%;
+      min-height: 400px;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .whatsapp-cta {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 3rem;
+      background: linear-gradient(135deg, #25d366 0%, #128C7E 100%);
+      border-radius: var(--radius);
+      color: white;
+    }
+    .whatsapp-cta h2 {
+      color: white;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .whatsapp-cta p {
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+    .whatsapp-cta .btn {
+      background: white;
+      color: #25d366;
+      font-weight: 600;
+    }
+    .whatsapp-cta .btn:hover {
+      background: #f0f0f0;
+      transform: translateY(-2px);
+    }
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-couch"></i> İza Mobilya
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="urunler.html">Ürünler</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="blog.html">Blog</a>
+        <a href="iletisim.html" class="active">İletişim</a>
+      </nav>
+      <div style="display: flex; align-items: center;">
+        <a href="urunler.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; margin-left: 1rem;">Ürünleri Keşfet</a>
+        <a href="https://www.instagram.com/izamobilya/" class="btn-instagram" target="_blank" title="Instagram'da bizi takip edin!"><i class="fab fa-instagram"></i></a>
+      </div>
+      <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="contact-hero">
+    <h1>İletişim</h1>
+    <p>Bize ulaşmak çok kolay! WhatsApp veya telefonla hemen iletişime geçin.</p>
+  </div>
+
+  <!-- Contact Section -->
+  <div class="contact-section">
+    <div class="contact-grid">
+      <!-- Info Cards -->
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <h3>WhatsApp</h3>
+            <p>Hızlı iletişim için bize WhatsApp'tan yazın.</p>
+            <a href="https://wa.me/905355897473" target="_blank" class="dynamic-phone-link">+90 535 589 74 73 →</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <h3>Telefon</h3>
+            <p>Bizi arayarak bilgi alabilirsiniz.</p>
+            <a href="tel:+905355897473" class="dynamic-phone-link">+90 535 589 74 73</a>
+          </div>
+        </div>
+        
+        <div class="contact-card">
+          <div class="icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h3>E-Posta</h3>
+            <p>Tüm sorularınız için bize yazın.</p>
+            <a href="mailto:iletisim@izamobilya.com" class="dynamic-email-link">iletisim@izamobilya.com</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h3>Adres</h3>
+            <p class="dynamic-address-text">İzmir, Türkiye</p>
+            <a href="https://www.google.com/maps?q=38.400399,27.121552" target="_blank" class="dynamic-map-link">Haritada Göster →</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon"><i class="fab fa-instagram"></i></div>
+          <div>
+            <h3>Instagram</h3>
+            <p>Bizi Instagram'da takip edin!</p>
+            <a href="https://www.instagram.com/izamobilya/" target="_blank" class="dynamic-instagram-link">@izamobilya →</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <h3>Çalışma Saatleri</h3>
+            <p class="dynamic-hours">Pazartesi - Cumartesi: 09:00 - 19:00<br>Pazar: Kapalı</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-container">
+        <iframe class="dynamic-map-iframe"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3125.8!2d27.121552!3d38.400399!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDI0JzAxLjQiTiAyN8KwMDcnMTcuNiJF!5e0!3m2!1str!2str!4v1680000000000!5m2!1str!2str"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- WhatsApp CTA -->
+    <div class="whatsapp-cta">
+      <h2><i class="fab fa-whatsapp"></i> Hemen Yazın!</h2>
+      <p>Ürünler hakkında bilgi almak, fiyat sormak veya sipariş vermek için WhatsApp'tan bize ulaşın.</p>
+      <a href="https://wa.me/905355897473" target="_blank" class="btn">
+        <i class="fab fa-whatsapp"></i> WhatsApp ile İletişime Geç
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3><i class="fas fa-couch"></i> İza Mobilya</h3>
+        <p>Sade, modern ve kaliteli mobilyalarla yaşam alanlarınızı güzelleştirin.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Hızlı Bağlantılar</h3>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="urunler.html">Ürünler</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="iletisim.html">İletişim</a>
+      </div>
+      <div class="footer-col">
+        <h3>İletişim</h3>
+        <p class="dynamic-phone"><i class="fas fa-phone"></i> +90 535 589 74 73</p>
+        <p class="dynamic-address"><i class="fas fa-map-marker-alt"></i> İzmir, Türkiye</p>
+        <p class="dynamic-email"><i class="fas fa-envelope"></i> iletisim@izamobilya.com</p>
+        <a href="https://www.instagram.com/izamobilya/" class="dynamic-instagram" target="_blank" style="margin-top: 1rem; display: inline-block;"><i class="fab fa-instagram"></i> @izamobilya</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 İza Mobilya. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/905355897473" class="whatsapp-float" target="_blank" title="WhatsApp ile iletişime geçin">
+    <i class="fab fa-whatsapp" style="font-size:28px;"></i>
+  </a>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Custom contact page specific update
+      const info = getContactInfo();
+      const phoneLinks = document.querySelectorAll('.dynamic-phone-link');
+      const emailLinks = document.querySelectorAll('.dynamic-email-link');
+      const instaLinks = document.querySelectorAll('.dynamic-instagram-link');
+      const addressText = document.querySelector('.dynamic-address-text');
+      
+      const waPhone = info.phone.replace(/[^0-9]/g, '');
+      const telPhone = info.phone.replace(/\s+/g, '');
+      
+      phoneLinks.forEach((el, index) => {
+        if(index === 0) { // Whatsapp link
+            el.href = `https://wa.me/${waPhone}`;
+            el.textContent = `${info.phone} →`;
+        } else { // Tel link
+            el.href = `tel:${telPhone}`;
+            el.textContent = info.phone;
+        }
+      });
+      
+      emailLinks.forEach(el => {
+          el.href = `mailto:${info.email}`;
+          el.textContent = info.email;
+      });
+      
+      instaLinks.forEach(el => {
+          el.href = info.instagramUrl;
+          el.textContent = `@${info.instagramUrl.split('.com/')[1]?.replace(/\//g, '') || 'izamobilya'} →`;
+      });
+      
+      if(addressText) addressText.textContent = info.address;
+    });
+  </script>
+</body>
+</html>

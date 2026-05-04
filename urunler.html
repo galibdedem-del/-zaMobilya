@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İza Mobilya ürün kataloğu. Kanepe, yatak, masa ve oturma odası gruplarını keşfedin.">
+  <title>İza Mobilya | Ürünler</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      padding: 0.6rem 1.5rem;
+      border: 2px solid var(--border-color);
+      border-radius: 30px;
+      background: white;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      background: rgba(188, 143, 143, 0.08);
+    }
+    .page-header {
+      margin-top: 80px;
+      padding: 4rem 2rem 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, #faf8f5 0%, #f5f0eb 100%);
+    }
+    .page-header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .page-header p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+    .search-bar {
+      max-width: 500px;
+      margin: 1.5rem auto 0;
+      position: relative;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 0.9rem 1rem 0.9rem 3rem;
+      border: 1px solid var(--border-color);
+      border-radius: 30px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: white;
+      transition: var(--transition);
+    }
+    .search-bar input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(188, 143, 143, 0.15);
+    }
+    .search-bar i {
+      position: absolute;
+      left: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-couch"></i> İza Mobilya
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="urunler.html" class="active">Ürünler</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="blog.html">Blog</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+      <div style="display: flex; align-items: center;">
+        <a href="urunler.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; margin-left: 1rem;">Ürünleri Keşfet</a>
+        <a href="https://www.instagram.com/izamobilya/" class="btn-instagram" target="_blank" title="Instagram'da bizi takip edin!"><i class="fab fa-instagram"></i></a>
+      </div>
+      <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Ürünlerimiz</h1>
+    <p>Eviniz için en uygun mobilyayı keşfedin</p>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" id="search-input" placeholder="Ürün ara...">
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <section>
+    <div class="filter-bar">
+      <!-- Generated via JS renderCategoryFilters() -->
+    </div>
+    <div class="products-grid" id="all-products"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3><i class="fas fa-couch"></i> İza Mobilya</h3>
+        <p>Sade, modern ve kaliteli mobilyalarla yaşam alanlarınızı güzelleştirin.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Hızlı Bağlantılar</h3>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="urunler.html">Ürünler</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="iletisim.html">İletişim</a>
+      </div>
+      <div class="footer-col">
+        <h3>İletişim</h3>
+        <p class="dynamic-phone"><i class="fas fa-phone"></i> +90 535 589 74 73</p>
+        <p class="dynamic-address"><i class="fas fa-map-marker-alt"></i> İzmir, Türkiye</p>
+        <p class="dynamic-email"><i class="fas fa-envelope"></i> iletisim@izamobilya.com</p>
+        <a href="https://www.instagram.com/izamobilya/" class="dynamic-instagram" target="_blank" style="margin-top: 1rem; display: inline-block;"><i class="fab fa-instagram"></i> @izamobilya</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 İza Mobilya. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/905355897473" class="whatsapp-float" target="_blank" title="WhatsApp ile iletişime geçin">
+    <i class="fab fa-whatsapp" style="font-size:28px;"></i>
+  </a>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let currentFilter = 'all';
+
+    function filterProducts(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      renderProducts('all-products', category);
+    }
+
+    // URL param filter
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const cat = urlParams.get('cat');
+      if (cat) {
+        currentFilter = cat;
+        renderProducts('all-products', cat);
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.classList.remove('active');
+          if ((cat === 'campaign' && btn.textContent.includes('Kampanya')) || btn.textContent.trim() === cat || (cat === 'Oturma Odası Grupları' && btn.textContent.includes('Oturma'))) {
+            btn.classList.add('active');
+          }
+        });
+      } else {
+        renderProducts('all-products', 'all');
+      }
+
+      // Search
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const products = getProducts();
+        const container = document.getElementById('all-products');
+        let filtered = products;
+
+        if (currentFilter === 'campaign') {
+          filtered = filtered.filter(p => p.campaign);
+        } else if (currentFilter !== 'all') {
+          filtered = filtered.filter(p => p.category === currentFilter);
+        }
+
+        if (query) {
+          filtered = filtered.filter(p => p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query));
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-secondary);">Aramanızla eşleşen ürün bulunamadı.</p>';
+        } else {
+          container.innerHTML = filtered.map(createProductCard).join('');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

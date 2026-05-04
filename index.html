@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İza Mobilya - Sade, modern ve kaliteli mobilyalar. Kanepe, yatak, masa ve oturma gruplarında en iyi fiyatlar.">
+  <title>İza Mobilya | Ana Sayfa</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-couch"></i> İza Mobilya
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Ana Sayfa</a>
+        <a href="urunler.html">Ürünler</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="blog.html">Blog</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+      <div style="display: flex; align-items: center;">
+        <a href="urunler.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; margin-left: 1rem;">Ürünleri Keşfet</a>
+        <a href="https://www.instagram.com/izamobilya/" class="btn-instagram" target="_blank" title="Instagram'da bizi takip edin!"><i class="fab fa-instagram"></i></a>
+      </div>
+      <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div style="margin-top: 70px;">
+    <img id="dynamic-hero-image" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="İza Mobilya" style="width: 100%; height: 450px; object-fit: cover; display: block;">
+    <div style="text-align: center; padding: 2.5rem 2rem; background: linear-gradient(135deg, #f9f5f0, #fff8f0);">
+      <h1 style="font-size: 2.8rem; color: #2d2a26; margin-bottom: 0.5rem;">Evinize Huzur Katın</h1>
+      <p style="font-size: 1.1rem; color: #6b6761; max-width: 600px; margin: 0 auto;">Sade, modern ve kaliteli mobilyalarla yaşam alanlarınızı güzelleştirin.</p>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section>
+    <h2 class="section-title">Kategoriler</h2>
+    <div class="categories" id="dynamic-categories">
+      <!-- Categories will be rendered here dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- Campaign Products -->
+  <section>
+    <h2 class="section-title">Kampanyalı Ürünler</h2>
+    <div class="products-grid" id="campaign-products"></div>
+  </section>
+
+  <!-- All Products Preview -->
+  <section>
+    <h2 class="section-title">Öne Çıkan Ürünler</h2>
+    <div class="products-grid" id="featured-products"></div>
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="urunler.html" class="btn btn-outline">Tüm Ürünleri Gör →</a>
+    </div>
+  </section>
+
+  <!-- Customer Reviews -->
+  <section id="reviews-section" style="background: linear-gradient(135deg, #faf8f5 0%, #f5f0eb 100%); padding: 4rem 2rem;">
+    <h2 class="section-title">Müşteri Yorumları</h2>
+    <p style="text-align:center; color: var(--text-secondary); margin-top: -1rem; margin-bottom: 2.5rem; font-size: 1rem;">Müşterilerimizin deneyimleri</p>
+    <div class="reviews-grid" id="reviews-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3><i class="fas fa-couch"></i> İza Mobilya</h3>
+        <p>Sade, modern ve kaliteli mobilyalarla yaşam alanlarınızı güzelleştirin.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Hızlı Bağlantılar</h3>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="urunler.html">Ürünler</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="iletisim.html">İletişim</a>
+      </div>
+      <div class="footer-col">
+        <h3>İletişim</h3>
+        <p class="dynamic-phone"><i class="fas fa-phone"></i> +90 535 589 74 73</p>
+        <p class="dynamic-address"><i class="fas fa-map-marker-alt"></i> İzmir, Türkiye</p>
+        <p class="dynamic-email"><i class="fas fa-envelope"></i> iletisim@izamobilya.com</p>
+        <a href="https://www.instagram.com/izamobilya/" class="dynamic-instagram" target="_blank" style="margin-top: 1rem; display: inline-block;"><i class="fab fa-instagram"></i> @izamobilya</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 İza Mobilya. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/905355897473" class="whatsapp-float" target="_blank" title="WhatsApp ile iletişime geçin">
+    <i class="fab fa-whatsapp" style="font-size:28px;"></i>
+  </a>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts('campaign-products', 'campaign');
+      renderProducts('featured-products', 'all');
+    });
+  </script>
+</body>
+</html>

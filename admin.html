@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İza Mobilya Yönetim Paneli">
+  <title>İza Mobilya | Yönetim Paneli</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: linear-gradient(135deg, #faf8f5, #f5f0eb);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      text-align: center;
+      border: 1px solid var(--border-color);
+    }
+    .stat-card i {
+      font-size: 1.8rem;
+      color: var(--accent-color);
+      margin-bottom: 0.5rem;
+    }
+    .stat-card h3 {
+      font-size: 2rem;
+      color: var(--text-primary);
+    }
+    .stat-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-color);
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0;
+    }
+    .admin-tab {
+      padding: 0.8rem 1.5rem;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: var(--transition);
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .admin-tab:hover, .admin-tab.active {
+      color: var(--accent-color);
+      border-bottom-color: var(--accent-color);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    .admin-table-wrapper {
+      overflow-x: auto;
+    }
+    .admin-table img {
+      border-radius: 6px;
+    }
+    .form-section-title {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .form-section-title i {
+      color: var(--accent-color);
+    }
+    .img-preview {
+      max-width: 200px;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+      border: 1px solid var(--border-color);
+      display: none;
+    }
+    .cancel-edit-btn {
+      display: none;
+      margin-left: 1rem;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      border: 2px solid #e74c3c;
+      background: transparent;
+      color: #e74c3c;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    .cancel-edit-btn:hover {
+      background: #e74c3c;
+      color: white;
+    }
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .admin-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-couch"></i> İza Mobilya
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="urunler.html">Ürünler</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="blog.html">Blog</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+      <div style="display: flex; align-items: center; margin-left: auto;">
+        <a href="https://www.instagram.com/izamobilya/" class="btn-instagram" target="_blank" title="Instagram'da bizi takip edin!"><i class="fab fa-instagram"></i></a>
+        <div class="mobile-menu-btn" style="margin-left: 1rem;"><i class="fas fa-bars"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Section -->
+  <div id="login-section">
+    <div class="login-container">
+      <i class="fas fa-lock" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 1.5rem;"></i>
+      <h2 style="margin-bottom: 0.5rem;">Yönetim Paneli</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 2rem;">Devam etmek için giriş yapın</p>
+      <form id="login-form">
+        <div class="form-group">
+          <input type="text" id="username" class="form-control" placeholder="Kullanıcı Adı" required>
+        </div>
+        <div class="form-group">
+          <input type="password" id="password" class="form-control" placeholder="Şifre" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-sign-in-alt"></i> Giriş Yap
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Section -->
+  <div id="admin-section" style="display: none;">
+    <div class="admin-container">
+      
+      <!-- Admin Header -->
+      <div class="admin-header">
+        <h2><i class="fas fa-cogs" style="color: var(--accent-color);"></i> Yönetim Paneli</h2>
+        <button id="logout-btn" class="btn btn-outline" style="font-size: 0.9rem; padding: 0.5rem 1.2rem;">
+          <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="admin-stats" id="admin-stats"></div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('add')"><i class="fas fa-plus-circle"></i> Ürün Ekle / Düzenle</button>
+        <button class="admin-tab" onclick="switchTab('list')"><i class="fas fa-list"></i> Ürün Listesi</button>
+        <button class="admin-tab" onclick="switchTab('categories')"><i class="fas fa-tags"></i> Kategori Yönetimi</button>
+        <button class="admin-tab" onclick="switchTab('blog')"><i class="fas fa-newspaper"></i> Blog Yönetimi</button>
+        <button class="admin-tab" onclick="switchTab('reviews')"><i class="fas fa-star"></i> Yorum Yönetimi</button>
+        <button class="admin-tab" onclick="switchTab('contact')"><i class="fas fa-address-book"></i> İletişim Ayarları</button>
+      </div>
+
+      <!-- Tab: Add / Edit Product -->
+      <div class="tab-content active" id="tab-add">
+        <h3 class="form-section-title"><i class="fas fa-box-open"></i> <span id="form-title">Yeni Ürün Ekle</span></h3>
+        <form id="product-form">
+          <input type="hidden" id="product-id">
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="p-name">Ürün Adı *</label>
+              <input type="text" id="p-name" class="form-control" placeholder="Örn: Modern L Kanepe" required>
+            </div>
+            <div class="form-group">
+              <label for="p-category">Kategori *</label>
+              <select id="p-category" class="form-control" required>
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="p-brand">Marka</label>
+              <input type="text" id="p-brand" class="form-control" placeholder="Örn: İza Home">
+            </div>
+            <div class="form-group">
+              <label for="p-condition">Durum *</label>
+              <select id="p-condition" class="form-control" required>
+                <option value="Yeni">Yeni</option>
+                <option value="İkinci El">İkinci El</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="p-price">Güncel Fiyat (TL) *</label>
+              <input type="number" id="p-price" class="form-control" placeholder="Örn: 14500" required>
+            </div>
+            <div class="form-group">
+              <label for="p-old-price">Eski Fiyat (TL) - İndirim göstermek için</label>
+              <input type="number" id="p-old-price" class="form-control" placeholder="Örn: 18000">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="p-image">Görsel URL'si</label>
+              <input type="url" id="p-image" class="form-control" placeholder="https://..." oninput="previewImage(this.value)">
+              <img id="img-preview" class="img-preview" alt="Ürün Önizleme">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="p-desc">Açıklama</label>
+            <textarea id="p-desc" class="form-control" rows="3" placeholder="Ürün hakkında kısa bir açıklama yazın..."></textarea>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="p-campaign">
+            <label for="p-campaign">🔥 Bu ürün kampanyalı (Ana sayfada öne çıkar ve eski fiyat varsa indirim oranını gösterir)</label>
+          </div>
+
+          <div style="display: flex; align-items: center;">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> <span id="submit-text">Ürünü Kaydet</span>
+            </button>
+            <button type="button" class="cancel-edit-btn" id="cancel-edit-btn" onclick="cancelEdit()">
+              <i class="fas fa-times"></i> İptal
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab: Product List -->
+      <div class="tab-content" id="tab-list">
+        <h3 class="form-section-title"><i class="fas fa-clipboard-list"></i> Tüm Ürünler</h3>
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Görsel</th>
+                <th>Ürün Bilgisi</th>
+                <th>Kategori</th>
+                <th>Fiyat & Durum</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Category Management -->
+      <div class="tab-content" id="tab-categories">
+        <h3 class="form-section-title"><i class="fas fa-tags"></i> Kategorileri Yönet</h3>
+        <div style="margin-bottom: 2rem; display: flex; gap: 1rem;">
+          <input type="text" id="new-category-name" class="form-control" placeholder="Yeni kategori adı..." style="max-width: 300px;">
+          <button class="btn btn-primary" onclick="addCategory()">Ekle</button>
+        </div>
+        <div class="cat-list" id="category-list-container">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Tab: Blog Management -->
+      <div class="tab-content" id="tab-blog">
+        <h3 class="form-section-title"><i class="fas fa-newspaper"></i> Blog Yönetimi</h3>
+        
+        <form id="blog-form" style="margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color);">
+          <input type="hidden" id="blog-id">
+          <h4 style="margin-bottom: 1rem;" id="blog-form-title">Yeni Makale Ekle</h4>
+          
+          <div class="form-group">
+            <label for="b-title">Makale Başlığı *</label>
+            <input type="text" id="b-title" class="form-control" placeholder="Örn: Ahşap Mobilya Bakımı" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="b-image">Kapak Görseli URL'si *</label>
+            <input type="url" id="b-image" class="form-control" placeholder="https://..." required oninput="previewBlogImage(this.value)">
+            <img id="blog-img-preview" class="img-preview" alt="Blog Önizleme">
+          </div>
+          
+          <div class="form-group">
+            <label for="b-content">Makale İçeriği *</label>
+            <textarea id="b-content" class="form-control" rows="6" placeholder="Makalenizi buraya yazın..." required></textarea>
+          </div>
+          
+          <div style="display: flex; align-items: center;">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> <span id="blog-submit-text">Makaleyi Kaydet</span>
+            </button>
+            <button type="button" class="cancel-edit-btn" id="blog-cancel-edit-btn" onclick="cancelBlogEdit()" style="display:none;">
+              <i class="fas fa-times"></i> İptal
+            </button>
+          </div>
+        </form>
+
+        <h4 style="margin-bottom: 1rem;">Mevcut Makaleler</h4>
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Görsel</th>
+                <th>Başlık & Tarih</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
+            <tbody id="blog-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Review Management -->
+      <div class="tab-content" id="tab-reviews">
+        <h3 class="form-section-title"><i class="fas fa-star"></i> Müşteri Yorumları</h3>
+        <div class="form-row">
+          <!-- Add Review Form -->
+          <div style="flex: 1; background: #fafafa; padding: 1.5rem; border-radius: 8px; border: 1px solid #eee;">
+            <h4 style="margin-bottom: 1rem;" id="review-form-title">Yeni Yorum Ekle</h4>
+            <form id="review-form">
+              <input type="hidden" id="review-id">
+              <div class="form-group">
+                <label>Müşteri Adı *</label>
+                <input type="text" id="r-name" class="form-control" placeholder="Örn: Ayşe Kaya" required>
+              </div>
+              <div class="form-group">
+                <label>Müşteri Fotoğrafı (URL)</label>
+                <input type="url" id="r-photo" class="form-control" placeholder="Örn: https://randomuser.me/... (Boş bırakılabilir)">
+                <img id="review-img-preview" style="max-width: 60px; max-height: 60px; margin-top: 10px; border-radius: 50%; display: none;">
+              </div>
+              <div class="form-group">
+                <label>Satın Alınan Ürün</label>
+                <input type="text" id="r-product" class="form-control" placeholder="Örn: Modern L Kanepe">
+              </div>
+              <div class="form-group">
+                <label>Puan (1-5) *</label>
+                <input type="number" id="r-rating" class="form-control" min="1" max="5" value="5" required>
+              </div>
+              <div class="form-group">
+                <label>Yorum Metni *</label>
+                <textarea id="r-comment" class="form-control" rows="4" placeholder="Müşteri yorumunu buraya girin..." required></textarea>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> <span id="review-submit-text">Yorumu Kaydet</span></button>
+                <button type="button" class="btn btn-outline" id="review-cancel-edit-btn" style="display: none;" onclick="cancelReviewEdit()"><i class="fas fa-times"></i> İptal</button>
+              </div>
+            </form>
+          </div>
+          
+          <!-- Reviews List -->
+          <div style="flex: 2;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Müşteri</th>
+                  <th>Puan</th>
+                  <th>Ürün</th>
+                  <th>İşlemler</th>
+                </tr>
+              </thead>
+              <tbody id="review-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Contact Info Management -->
+      <div class="tab-content" id="tab-contact">
+        <h3 class="form-section-title"><i class="fas fa-sliders-h"></i> İletişim ve Site Ayarları</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Buradan yapacağınız değişiklikler, sitenin tüm sayfalarındaki bilgileri anında günceller.</p>
+        
+        <form id="contact-form" style="max-width: 800px;">
+          <div class="form-row">
+            <div class="form-group" style="flex: 1;">
+              <label>Ana Sayfa Ana Görseli (Hero Image URL)</label>
+              <input type="url" id="c-hero-image" class="form-control" placeholder="Örn: https://images.unsplash.com/...">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Telefon Numarası *</label>
+              <input type="text" id="c-phone" class="form-control" placeholder="Örn: +90 535 589 74 73" required>
+            </div>
+            <div class="form-group">
+              <label>E-Posta Adresi *</label>
+              <input type="email" id="c-email" class="form-control" placeholder="Örn: iletisim@izamobilya.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Instagram URL</label>
+              <input type="url" id="c-instagram" class="form-control" placeholder="Örn: https://www.instagram.com/izamobilya/">
+            </div>
+            <div class="form-group">
+              <label>Açık Adres</label>
+              <input type="text" id="c-address" class="form-control" placeholder="Örn: İzmir, Türkiye" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Harita Linki (Yol Tarifi İçin)</label>
+              <input type="url" id="c-map-url" class="form-control" placeholder="Google Maps Paylaşım Linki">
+            </div>
+            <div class="form-group">
+              <label>Harita Iframe (Embed Linki)</label>
+              <input type="url" id="c-map-iframe" class="form-control" placeholder="Google Maps Embed src url">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Çalışma Saatleri</label>
+            <textarea id="c-hours" class="form-control" rows="3" placeholder="Örn: Pazartesi - Cumartesi: 09:00 - 19:00&#10;Pazar: Kapalı"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> İletişim Bilgilerini Güncelle</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/905355897473" class="whatsapp-float" target="_blank" title="WhatsApp ile iletişime geçin">
+    <i class="fab fa-whatsapp" style="font-size:28px;"></i>
+  </a>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      event.target.closest('.admin-tab').classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
+      if (tab === 'list') renderAdminTable();
+      if (tab === 'blog') renderBlogTable();
+      if (tab === 'reviews') renderReviewTable();
+      if (tab === 'contact') loadContactInfo();
+    }
+
+    function previewImage(url) {
+      const preview = document.getElementById('img-preview');
+      if (url) {
+        preview.src = url;
+        preview.style.display = 'block';
+        preview.onerror = () => { preview.style.display = 'none'; };
+      } else {
+        preview.style.display = 'none';
+      }
+    }
+
+    function previewBlogImage(url) {
+      const preview = document.getElementById('blog-img-preview');
+      if (url) {
+        preview.src = url;
+        preview.style.display = 'block';
+        preview.onerror = () => { preview.style.display = 'none'; };
+      } else {
+        preview.style.display = 'none';
+      }
+    }
+
+    function cancelEdit() {
+      document.getElementById('product-form').reset();
+      document.getElementById('product-id').value = '';
+      document.getElementById('form-title').textContent = 'Yeni Ürün Ekle';
+      document.getElementById('submit-text').textContent = 'Ürünü Kaydet';
+      document.getElementById('cancel-edit-btn').style.display = 'none';
+      document.getElementById('img-preview').style.display = 'none';
+    }
+
+    function cancelBlogEdit() {
+      document.getElementById('blog-form').reset();
+      document.getElementById('blog-id').value = '';
+      document.getElementById('blog-form-title').textContent = 'Yeni Makale Ekle';
+      document.getElementById('blog-submit-text').textContent = 'Makaleyi Kaydet';
+      document.getElementById('blog-cancel-edit-btn').style.display = 'none';
+      document.getElementById('blog-img-preview').style.display = 'none';
+    }
+
+    // Override editProduct to update UI
+    const originalEditProduct = editProduct;
+    editProduct = function(id) {
+      originalEditProduct(id);
+      document.getElementById('form-title').textContent = 'Ürünü Düzenle';
+      document.getElementById('submit-text').textContent = 'Güncelle';
+      document.getElementById('cancel-edit-btn').style.display = 'inline-block';
+      switchTab('add');
+      document.querySelectorAll('.admin-tab')[0].classList.add('active');
+      document.querySelectorAll('.admin-tab')[1].classList.remove('active');
+      // Preview image
+      const imgUrl = document.getElementById('p-image').value;
+      if (imgUrl) previewImage(imgUrl);
+    };
+
+    // Render stats
+    function renderStats() {
+      const products = getProducts();
+      const statsContainer = document.getElementById('admin-stats');
+      if (!statsContainer) return;
+      const totalProducts = products.length;
+      const campaignProducts = products.filter(p => p.campaign).length;
+      const categories = [...new Set(products.map(p => p.category))].length;
+      
+      statsContainer.innerHTML = `
+        <div class="stat-card">
+          <i class="fas fa-box"></i>
+          <h3>${totalProducts}</h3>
+          <p>Toplam Ürün</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-fire"></i>
+          <h3>${campaignProducts}</h3>
+          <p>Kampanyalı Ürün</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-th-large"></i>
+          <h3>${categories}</h3>
+          <p>Kategori</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-chart-line"></i>
+          <h3>${totalProducts > 0 ? '✓' : '✗'}</h3>
+          <p>Site Durumu</p>
+        </div>
+      `;
+    }
+
+    // Override renderAdminTable to also update stats
+    const origRenderAdminTable = renderAdminTable;
+    renderAdminTable = function() {
+      origRenderAdminTable();
+      renderStats();
+    };
+
+    // Initial stats render on login
+    const origDOMContentLoaded = document.addEventListener;
+    document.addEventListener('DOMContentLoaded', () => {
+      if (sessionStorage.getItem('iza_admin_logged_in') === 'true') {
+        renderStats();
+      }
+    });
+  </script>
+</body>
+</html>

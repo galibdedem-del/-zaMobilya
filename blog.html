@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İza Mobilya Blog - Mobilya bakımı, dekorasyon fikirleri ve yenilikler.">
+  <title>İza Mobilya | Blog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .blog-hero {
+      margin-top: 80px;
+      padding: 5rem 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, #f5f0eb 0%, #faf8f5 100%);
+    }
+    .blog-hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+    .blog-hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-couch"></i> İza Mobilya
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="urunler.html">Ürünler</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+      <div style="display: flex; align-items: center;">
+        <a href="urunler.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; margin-left: 1rem;">Ürünleri Keşfet</a>
+        <a href="https://www.instagram.com/izamobilya/" class="btn-instagram" target="_blank" title="Instagram'da bizi takip edin!"><i class="fab fa-instagram"></i></a>
+      </div>
+      <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="blog-hero">
+    <h1>İza Blog</h1>
+    <p>Mobilya bakımı, ev dekorasyon fikirleri ve sektördeki en son yenilikler hakkında makalelerimizi keşfedin.</p>
+  </div>
+
+  <!-- Blog List -->
+  <section>
+    <div class="blog-grid" id="blog-grid-container">
+      <!-- Blogs rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- Blog Modal -->
+  <div class="modal-overlay" id="blog-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeBlogModal()"><i class="fas fa-times"></i></button>
+      <div class="modal-header">
+        <img id="modal-image" src="" alt="Blog">
+      </div>
+      <div class="modal-body">
+        <h2 class="modal-title" id="modal-title">Başlık</h2>
+        <span class="modal-date" id="modal-date">Tarih</span>
+        <div class="modal-text" id="modal-text">İçerik...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3><i class="fas fa-couch"></i> İza Mobilya</h3>
+        <p>Sade, modern ve kaliteli mobilyalarla yaşam alanlarınızı güzelleştirin.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Hızlı Bağlantılar</h3>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="urunler.html">Ürünler</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="blog.html">Blog</a>
+        <a href="iletisim.html">İletişim</a>
+      </div>
+      <div class="footer-col">
+        <h3>İletişim</h3>
+        <p class="dynamic-phone"><i class="fas fa-phone"></i> +90 535 589 74 73</p>
+        <p class="dynamic-address"><i class="fas fa-map-marker-alt"></i> İzmir, Türkiye</p>
+        <p class="dynamic-email"><i class="fas fa-envelope"></i> iletisim@izamobilya.com</p>
+        <a href="https://www.instagram.com/izamobilya/" class="dynamic-instagram" target="_blank" style="margin-top: 1rem; display: inline-block;"><i class="fab fa-instagram"></i> @izamobilya</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 İza Mobilya. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/905355897473" class="whatsapp-float" target="_blank" title="WhatsApp ile iletişime geçin">
+    <i class="fab fa-whatsapp" style="font-size:28px;"></i>
+  </a>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
